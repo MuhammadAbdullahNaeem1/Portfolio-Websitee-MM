@@ -1,0 +1,3 @@
+# Design proposal: not for indexing until approved by Dr. Maryam Mustafa.
+User-agent: *
+Disallow: /
