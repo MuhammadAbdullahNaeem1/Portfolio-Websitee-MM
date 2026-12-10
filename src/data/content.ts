@@ -348,6 +348,7 @@ export const publications: Publication[] = [
 export const roles = [
   { title: 'Director', org: 'National AI Hub', href: 'https://thenationalaihub.com/' },
   { title: 'Director', org: 'Saida Waheed Gender Center', href: 'https://swgi.lums.edu.pk/' },
+  { title: 'Lead', org: 'Global Edge AI Lab', href: 'https://www.linkedin.com/company/global-edge-ai-lab/' },
   { title: 'Founder', org: 'Awaaz-e-Sehat', href: 'https://www.awaazesehat.com/' },
   { title: 'Lead', org: 'Interactive Media Lab, LUMS' },
 ];
@@ -548,8 +549,8 @@ export const chapters: Chapter[] = [
     id: 'scale',
     numeral: 'IV',
     title: 'Scale',
-    dek: 'Society-centred AI, from one pilot to a national hub.',
-    body: 'The newest chapter asks who gets to decide how AI is judged. It runs from community-governed AI alignment to Pakistan’s first nationally coordinated AI Hub, built with Aga Khan University to bring AI into maternal, newborn and child health across the provinces.',
+    dek: 'Society-centred AI, from one pilot to a national hub, and onto the phones it has to run on.',
+    body: 'The newest chapter asks who gets to decide how AI is judged, and whether it holds up where it is used. It runs from community-governed AI alignment to Pakistan’s first nationally coordinated AI Hub, built with Aga Khan University to bring AI into maternal, newborn and child health across the provinces, and to the Global Edge AI Lab, which tests models on the low-cost phones frontline workers carry.',
     themes: ['ai'],
   },
 ];
@@ -561,3 +562,17 @@ export const hubLanguages = [
   { name: 'Sindhi', native: 'سنڌي' },
   { name: 'Pashto', native: 'پښتو' },
 ];
+
+/** The Global Edge AI Lab at LUMS, which she leads (launched in Bangkok). */
+export const edgeLab = {
+  name: 'Global Edge AI Lab',
+  href: 'https://www.linkedin.com/company/global-edge-ai-lab/',
+  line: 'So a model fails in the lab, not in someone’s hands.',
+  body: 'The lab tests AI models on the low-cost phones frontline health workers actually use, under the conditions they actually work in. It launched in Bangkok alongside AI Hub leads from Rwanda, Nigeria and Senegal, whose field teams shape what gets tested.',
+  conditions: [
+    { k: 'Heat', d: 'Phones throttle and models slow down in the field.' },
+    { k: 'Low battery', d: 'A model has to keep working on the last few percent.' },
+    { k: 'Weak network', d: 'No assuming the cloud is a fast connection away.' },
+  ],
+  team: ['Naveed Anwar Bhatti', 'Farah Nadeem', 'Agha Ali Raza', 'Muhammad Ali Siddiqi', 'Murtaza Taj'],
+};

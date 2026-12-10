@@ -1,4 +1,4 @@
-import { awaaz, chapters, hub, hubLanguages, links, publications, voices, type Chapter } from '../data/content';
+import { awaaz, chapters, edgeLab, hub, hubLanguages, links, publications, voices, type Chapter } from '../data/content';
 import { useInView } from '../hooks';
 import { Ext, Kicker, PrintBand, PullQuote, Reveal } from './ui';
 import type { CSSProperties } from 'react';
@@ -211,10 +211,57 @@ export function Hub() {
             </Reveal>
           </div>
         </div>
+
+        <Reveal className="edge-lab">
+          <div className="edge-lab-head">
+            <p className="mini-label">Also leading</p>
+            <h3 className="edge-lab-title">
+              The {edgeLab.name}
+            </h3>
+            <p className="edge-lab-line">{edgeLab.line}</p>
+          </div>
+          <div className="edge-lab-body">
+            <p>{edgeLab.body}</p>
+            <ul className="edge-conditions" aria-label="Conditions models are tested under">
+              {edgeLab.conditions.map((c, i) => (
+                <li key={c.k}>
+                  <span className="edge-icon" aria-hidden="true">
+                    {i === 0 ? <ThermoIcon /> : i === 1 ? <BatteryIcon /> : <SignalIcon />}
+                  </span>
+                  <strong>{c.k}</strong>
+                  <span>{c.d}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="edge-team">
+              With {edgeLab.team.slice(0, -1).join(', ')} and {edgeLab.team.at(-1)}.{' '}
+              <Ext href={edgeLab.href}>Global Edge AI Lab</Ext>
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
+
+const ThermoIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    <path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z" />
+    <path d="M12 9v7" />
+  </svg>
+);
+const BatteryIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    <rect x="2" y="7" width="17" height="10" rx="2" />
+    <path d="M22 11v2M5 10v4" />
+  </svg>
+);
+const SignalIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    <path d="M4 20v-2M9 20v-6" />
+    <path d="M14 20v-9M19 20V7" opacity="0.3" />
+  </svg>
+);
 
 export function Archive() {
   const eeg = publications.filter((p) => p.themes.includes('perception')).sort((a, b) => a.year - b.year);
