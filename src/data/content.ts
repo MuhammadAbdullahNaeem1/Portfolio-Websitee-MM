@@ -484,3 +484,80 @@ export const links = {
   hub: 'https://thenationalaihub.com/',
   department: 'https://sbasse.lums.edu.pk/department-of-computer-science',
 };
+
+// ---------------------------------------------------------------------------
+// Field Journal edition
+// ---------------------------------------------------------------------------
+
+/**
+ * Three of her paper titles are quotations from the people her studies
+ * listened to. They are the chapter breaks of the page.
+ */
+export const voices = [
+  {
+    quote: 'Stalking is immoral but not illegal.',
+    source: 'Understanding Security, Cyber Crimes and Threats in Pakistan · SOUPS 2023',
+    href: 'https://www.usenix.org/conference/soups2023/presentation/ashraf',
+  },
+  {
+    quote: 'I chose to fight, be brave, and to deal with it.',
+    source: 'Threat Experiences of Pakistani Content Creators · USENIX Security 2024',
+    href: 'https://www.usenix.org/conference/usenixsecurity24/presentation/gr%C3%B6ber-content-creators',
+  },
+  {
+    quote: 'Ask this from the person who has private stuff.',
+    source: 'Privacy Perceptions, Behaviours and Beliefs Beyond W.E.I.R.D. · CHI 2022',
+  },
+];
+
+export type Chapter = {
+  id: string;
+  numeral: string;
+  title: string;
+  dek: string;
+  body: string;
+  themes: ThemeId[];
+};
+
+export const chapters: Chapter[] = [
+  {
+    id: 'care',
+    numeral: 'I',
+    title: 'Care',
+    dek: 'Maternal and intimate health, designed around faith, family and the clinic as they really are.',
+    body: 'From spiritual healing and patriarchy in maternal care to religion and women’s intimate health, this work starts from how women in Pakistan actually seek care, and designs technology that fits into those lives instead of asking them to change. It led directly to Awaaz-e-Sehat.',
+    themes: ['health'],
+  },
+  {
+    id: 'safety',
+    numeral: 'II',
+    title: 'Safety',
+    dek: 'Privacy and security beyond W.E.I.R.D. assumptions.',
+    body: 'Most security research is written about Western, educated, industrialised populations. Her studies with Pakistani teens, content creators and women, and with Muslim-American women, show how family, religion and gender reshape what privacy and threat mean, and what protective design has to do.',
+    themes: ['privacy'],
+  },
+  {
+    id: 'space',
+    numeral: 'III',
+    title: 'Space',
+    dek: 'Women’s digital spaces, mobility and money.',
+    body: 'Women-only online groups as places of support and moderation as empowerment; digital access and women’s work; whether mobile money really serves micro-entrepreneur women. Together, a picture of where women can move, speak and earn online, and what gets in the way.',
+    themes: ['gender', 'finance'],
+  },
+  {
+    id: 'scale',
+    numeral: 'IV',
+    title: 'Scale',
+    dek: 'Society-centred AI, from one pilot to a national hub.',
+    body: 'The newest chapter asks who gets to decide how AI is judged. It runs from community-governed AI alignment to Pakistan’s first nationally coordinated AI Hub, built with Aga Khan University to bring AI into maternal, newborn and child health across the provinces.',
+    themes: ['ai'],
+  },
+];
+
+/** Regional languages the Hub works in, with their names in their own scripts. */
+export const hubLanguages = [
+  { name: 'Urdu', native: 'اردو' },
+  { name: 'Punjabi', native: 'پنجابی' },
+  { name: 'Sindhi', native: 'سنڌي' },
+  { name: 'Pashto', native: 'پښتو' },
+];

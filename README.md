@@ -6,49 +6,29 @@ Computer Science at LUMS, Director of the National AI Hub and founder of Awaaz-e
 **Status: unlisted proposal.** The site sends `noindex` (meta tag, `X-Robots-Tag` header and `robots.txt`) and
 shows a small "Design proposal" note until Dr. Mustafa approves it. See [Going public](#going-public).
 
-## The idea
+## The idea: a Field Journal
 
-One GPU particle field (about 18,000 points, 9,000 on phones) sits behind the page and changes shape as you scroll.
-The shapes follow her career:
+This branch (`redesign/field-journal`) is a second, completely different
+direction from the 3D version on `main`. It reads like a printed research
+journal rather than a tech demo:
 
-| Section | Shape | Why |
-| --- | --- | --- |
-| Hero, About | Live EEG channels with travelling spikes | Her PhD, *ElectroEncephaloGraphics* (TU Braunschweig) |
-| Research | A rotating community network | HCI4D: designing with communities |
-| Awaaz-e-Sehat | A speech waveform. **Visitors can speak to it** (mic stays in the browser) | Voice AI for maternal health workers |
-| National AI Hub | A borderless constellation of Hub cities, partner arcs and the Indus | National scale-up across provinces |
-| Everything after | Quiet ambient dust | Lets the reading sections breathe |
-
-Other interactions:
-
-- The cursor pushes particles aside. Clicking empty space sends out a ripple.
-- Hovering a research theme pings the network. Hovering a city in the Hub section pulses that city on the map.
-- Clicking a research theme jumps to the publications, filtered to that theme.
-- Publications have a per-year bar chart (click a year), theme chips, search and "copy citation".
-- Talk videos load only when clicked (`youtube-nocookie`), so the page stays fast.
-
-## Built for real-world use
-
-- The text is plain HTML and renders first. Three.js loads in a separate lazy chunk, and if WebGL or that chunk
-  fails, the page keeps working without the background.
-- Respects `prefers-reduced-motion`: reveals, camera drift and pointer effects are off, and particle motion is slowed.
-- Keyboard and screen-reader friendly: skip link, focus styles, labelled controls, and `aria-live` result counts.
-- The email address is put together at runtime rather than written into the HTML.
-
-## Stack
-
-Vite, React 19, TypeScript, Three.js through `@react-three/fiber`, with custom GLSL shaders. Fonts (Fraunces,
-Inter) are self-hosted through Fontsource. No analytics and no trackers.
-
-```
-src/
-  data/content.ts        all text, publications, people, links (edit this to update the site)
-  scene/shapes.ts        point-cloud generators for the five shapes
-  scene/shaders.ts       morphing, EEG/voice animation, pointer repel, ripples
-  scene/ParticleField.tsx  render loop and layout of the figure
-  hooks.ts               scroll-to-morph mapping, pointer, microphone level
-  components/            page sections
-```
+- **Warm paper and ink**, set in Newsreader (editorial serif) and Instrument Sans.
+- **Ajrak as the design language.** Ajrak is the indigo-and-madder block-printed
+  cloth of Sindh. Its grid of stars, rosettes and "dots between two lines"
+  borders is redrawn as original SVG tiles (`src/pattern.ts`). Borders are
+  "block printed" in segment by segment as they scroll into view, and the hero's
+  indigo cloth is re-dyed madder under the pointer.
+- **Voices as chapter breaks.** Three of her paper titles quote the people her
+  studies listened to ("Stalking is immoral but not illegal"; "I chose to fight,
+  be brave, and to deal with it"; "Ask this from the person who has private
+  stuff"). They appear as giant pull quotes whose words set one by one.
+- **Four chapters**: Care, Safety, Space, Scale, each linking into its papers.
+- **Awaaz-e-Sehat** as an indigo-dyed feature spread; the **National AI Hub** as
+  a 2026 ledger, with its four languages in their own scripts.
+- **Publications as a library card catalogue**: theme drawers, search, index
+  cards with a red header rule, one-click citations.
+- No WebGL and no heavy animation: just CSS and IntersectionObserver, so it is
+  light and fast on phones.
 
 ## Run locally
 

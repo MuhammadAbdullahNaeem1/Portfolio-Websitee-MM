@@ -1,79 +1,84 @@
-import { useEffect, useState, type ReactNode, type ElementType, type CSSProperties } from 'react';
-import { useReveal } from '../hooks';
+import type { CSSProperties, ElementType, ReactNode } from 'react';
+import { useInView } from '../hooks';
 
+/** Fades content up into place when it enters the viewport. */
 export function Reveal({
-  children,
   as: Tag = 'div',
   className = '',
   delay = 0,
+  children,
 }: {
-  children: ReactNode;
   as?: ElementType;
   className?: string;
   delay?: number;
+  children: ReactNode;
 }) {
-  const [ref, seen] = useReveal<HTMLElement>();
+  const [ref, seen] = useInView<HTMLElement>();
   return (
-    <Tag
-      ref={ref}
-      className={`reveal ${seen ? 'is-in' : ''} ${className}`}
-      style={{ '--d': `${delay}ms` } as CSSProperties}
-    >
+    <Tag ref={ref} className={`reveal ${seen ? 'is-in' : ''} ${className}`} style={{ '--d': `${delay}ms` } as CSSProperties}>
       {children}
     </Tag>
   );
 }
 
-export function Eyebrow({ index, children }: { index?: string; children: ReactNode }) {
+/**
+ * A band of Ajrak border that is "block printed" in as it scrolls into view:
+ * the segments press down one after another, like a printer working along
+ * the cloth with a single wooden block.
+ */
+export function PrintBand({ segments = 12, tone = 'indigo', className = '' }: { segments?: number; tone?: 'indigo' | 'red'; className?: string }) {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
   return (
-    <p className="eyebrow">
-      {index && <span className="eyebrow-index">{index}</span>}
+    <div ref={ref} className={`band band--${tone} ${seen ? 'is-printed' : ''} ${className}`} aria-hidden="true">
+      {Array.from({ length: segments }, (_, i) => (
+        <i key={i} style={{ '--i': i } as CSSProperties} />
+      ))}
+    </div>
+  );
+}
+
+export function Kicker({ children, num }: { children: ReactNode; num?: string }) {
+  return (
+    <p className="kicker">
+      <span className="kicker-rosette" aria-hidden="true" />
+      {num && <span className="kicker-num">{num}</span>}
       {children}
     </p>
   );
 }
 
-export function Counter({ value, suffix = '' }: { value: number; suffix?: string }) {
-  const [ref, seen] = useReveal<HTMLSpanElement>();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!seen) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setN(value);
-      return;
-    }
-    const start = performance.now();
-    const dur = 1600;
-    let raf = 0;
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / dur);
-      setN(Math.round(value * (1 - Math.pow(1 - t, 3))));
-      if (t < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [seen, value]);
-  return (
-    <span ref={ref} className="counter" aria-label={`${value}${suffix}`}>
-      {n}
-      {suffix}
-    </span>
-  );
-}
-
-export function Arrow() {
-  return (
-    <svg className="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-      <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-export function ExtLink({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
+export function Ext({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={`ext ${className}`}>
       {children}
-      <Arrow />
+      <span aria-hidden="true" className="ext-arrow">
+        ↗
+      </span>
     </a>
+  );
+}
+
+/** A giant pull quote whose words set one by one, like type being inked. */
+export function PullQuote({ quote, source, href }: { quote: string; source: string; href?: string }) {
+  const [ref, seen] = useInView<HTMLElement>(0.35);
+  const words = quote.split(' ');
+  return (
+    <figure ref={ref} className={`pull ${seen ? 'is-in' : ''}`}>
+      <span className="pull-mark" aria-hidden="true">
+        “
+      </span>
+      <blockquote>
+        <p aria-label={quote}>
+          {words.map((w, i) => (
+            <span key={i} aria-hidden="true" style={{ '--w': i } as CSSProperties}>
+              {w}{' '}
+            </span>
+          ))}
+        </p>
+      </blockquote>
+      <figcaption>
+        {href ? <Ext href={href}>{source}</Ext> : source}
+      </figcaption>
+    </figure>
   );
 }

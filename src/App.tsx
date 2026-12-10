@@ -1,23 +1,9 @@
-import { Component, lazy, Suspense, useCallback, useState, type ReactNode } from 'react';
-import Nav from './components/Nav';
-import { Hero, About } from './components/Hero';
-import { Research, Awaaz, Hub } from './components/Story';
-import Publications, { type ThemeFilter } from './components/Publications';
-import { Recognition, Lab, Media, Contact } from './components/More';
-import { usePointer, useScrollMorph } from './hooks';
-
-const Scene = lazy(() => import('./scene/Scene'));
-
-/** If WebGL or the 3D chunk fails, drop the background and keep the content. */
-class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
+import { useCallback, useState } from 'react';
+import { Hero, TopBar } from './components/Masthead';
+import { Archive, Awaaz, Hub, Work } from './components/Journal';
+import PaperIndex, { type ThemeFilter } from './components/Index';
+import { Colophon, Lab, Press } from './components/Back';
+import { useScrollInk } from './hooks';
 
 function ProposalNote() {
   const [open, setOpen] = useState(true);
@@ -29,9 +15,9 @@ function ProposalNote() {
         <a href="https://github.com/MuhammadAbdullahNaeem1" target="_blank" rel="noopener noreferrer">
           Muhammad Abdullah Naeem
         </a>
-        . Not yet Dr. Mustafa's official site.
+        . Not yet Dr. Mustafa’s official site.
       </span>
-      <button onClick={() => setOpen(false)} aria-label="Dismiss note">
+      <button type="button" onClick={() => setOpen(false)} aria-label="Dismiss note">
         ×
       </button>
     </div>
@@ -40,38 +26,30 @@ function ProposalNote() {
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeFilter>('all');
-  useScrollMorph();
-  usePointer();
+  useScrollInk();
 
-  const pickTheme = useCallback((t: ThemeFilter) => {
+  const openPapers = useCallback((t: ThemeFilter) => {
     setTheme(t);
-    document.getElementById('publications')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('papers')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
   return (
     <>
-      <a className="skip" href="#about">
+      <a className="skip" href="#work">
         Skip to content
       </a>
-      <div className="backdrop" aria-hidden="true" />
-      <SceneBoundary>
-        <Suspense fallback={null}>
-          <Scene />
-        </Suspense>
-      </SceneBoundary>
-      <Nav />
+      <TopBar />
       <main>
         <Hero />
-        <About />
-        <Research onTheme={pickTheme} />
+        <Work onPapers={openPapers} />
         <Awaaz />
         <Hub />
-        <Recognition />
-        <Publications theme={theme} setTheme={setTheme} />
+        <Archive />
+        <PaperIndex theme={theme} setTheme={setTheme} />
         <Lab />
-        <Media />
-        <Contact />
+        <Press />
       </main>
+      <Colophon />
       <ProposalNote />
     </>
   );
